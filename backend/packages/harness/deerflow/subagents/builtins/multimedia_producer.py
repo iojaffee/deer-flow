@@ -7,11 +7,11 @@ from deerflow.subagents.config import SubagentConfig
 def _get_multimedia_producer_root() -> Path:
     """Get the multimedia-producer root directory.
 
-    This file lives at:
-    deer-flow/backend/packages/harness/deerflow/subagents/builtins/multimedia_producer.py
-    Go up 4 levels to deer-flow/, then sibling multimedia-producer/
+    File location within worktree:
+      multimedia-producer-subagent/backend/packages/harness/deerflow/subagents/builtins/multimedia_producer.py
+    Go up 8 levels to /Users/madmax/Public/claudes/, then sibling multimedia-producer/
     """
-    return Path(__file__).resolve().parents[4] / "multimedia-producer"
+    return Path(__file__).resolve().parents[8] / "multimedia-producer"
 
 
 def _load_skill(skill_name: str) -> str:
