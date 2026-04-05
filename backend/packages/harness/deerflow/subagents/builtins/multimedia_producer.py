@@ -4,7 +4,14 @@ from pathlib import Path
 
 from deerflow.subagents.config import SubagentConfig
 
-MULTIMEDIA_PRODUCER_ROOT = Path("/Users/madmax/Public/claudes/multimedia-producer")
+def _get_multimedia_producer_root() -> Path:
+    """Get the multimedia-producer root directory.
+
+    This file lives at:
+    deer-flow/backend/packages/harness/deerflow/subagents/builtins/multimedia_producer.py
+    Go up 4 levels to deer-flow/, then sibling multimedia-producer/
+    """
+    return Path(__file__).resolve().parents[4] / "multimedia-producer"
 
 
 def _load_skill(skill_name: str) -> str:
@@ -14,10 +21,14 @@ def _load_skill(skill_name: str) -> str:
         skill_name: The skill file name with .md extension (e.g., "video-creator.md").
 
     Returns:
-        The content of the skill file.
+        The content of the skill file, or a placeholder if the file is not found.
     """
-    skill_path = MULTIMEDIA_PRODUCER_ROOT / "skills" / skill_name
-    return skill_path.read_text(encoding="utf-8")
+    root = _get_multimedia_producer_root()
+    skill_path = root / "skills" / skill_name
+    try:
+        return skill_path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return f"# Skill file not found: {skill_name}"
 
 
 def _build_system_prompt() -> str:

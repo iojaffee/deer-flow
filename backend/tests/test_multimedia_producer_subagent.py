@@ -47,3 +47,9 @@ def test_multimedia_producer_max_turns():
     """Test that multimedia-producer has max_turns set to 50."""
     config = BUILTIN_SUBAGENTS["multimedia-producer"]
     assert config.max_turns == 50
+
+
+def test_multimedia_producer_timeout():
+    """timeout_seconds should be 30 minutes for complex video workflows."""
+    config = BUILTIN_SUBAGENTS["multimedia-producer"]
+    assert config.timeout_seconds == 1800
