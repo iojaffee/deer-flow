@@ -1,30 +1,19 @@
-# Build this image with:
-# docker build -f Dockerfile.aio-sandbox \
-#   --build-arg MINIMAX_TOOL=/path/to/minimax \
-#   --build-arg SEEDANCE_TOOL=/path/to/seedance \
-#   --build-arg SEEDREAM_TOOL=/path/to/seedream \
-#   -t aio-sandbox:mmfx .
+# Custom AioSandbox image with multimedia-producer CLI tools pre-installed.
 #
-# Example:
-# docker build -f Dockerfile.aio-sandbox \
-#   --build-arg MINIMAX_TOOL=/Users/madmax/Public/claudes/multimedia-producer/tools/minimax \
-#   --build-arg SEEDANCE_TOOL=/Users/madmax/Public/claudes/multimedia-producer/tools/seedance \
-#   --build-arg SEEDREAM_TOOL=/Users/madmax/Public/claudes/multimedia-producer/tools/seedream \
-#   -t aio-sandbox:mmfx .
+# Build from the worktree root:
+#   docker build -f Dockerfile.aio-sandbox -t deerflow-aio-sandbox:latest .
+#
+# This copies tools from ./docker-tools/ relative to the build context.
 
 FROM enterprise-public-cn-beijing.cr.volces.com/vefaas-public/all-in-one-sandbox:latest
 
-ARG MINIMAX_TOOL
-ARG SEEDANCE_TOOL
-ARG SEEDREAM_TOOL
+COPY docker-tools/minimax   /usr/local/bin/minimax
+COPY docker-tools/seedance  /usr/local/bin/seedance
+COPY docker-tools/seedream /usr/local/bin/seedream
 
-COPY ${MINIMAX_TOOL} /usr/local/bin/minimax
-COPY ${SEEDANCE_TOOL} /usr/local/bin/seedance
-COPY ${SEEDREAM_TOOL} /usr/local/bin/seedream
-
-RUN chmod +x /usr/local/bin/minimax && \
-    chmod +x /usr/local/bin/seedance && \
-    chmod +x /usr/local/bin/seedream
+RUN chmod +x /usr/local/bin/minimax \
+    /usr/local/bin/seedance \
+    /usr/local/bin/seedream
 
 RUN test -x /usr/local/bin/minimax && \
     test -x /usr/local/bin/seedance && \
