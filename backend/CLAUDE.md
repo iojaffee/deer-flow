@@ -93,6 +93,28 @@ make lint       # Lint with ruff
 make format     # Format code with ruff
 ```
 
+## Viewing Logs
+
+Dev mode logs are written to `logs/` directory and are **always persisted** (via `scripts/serve.sh`):
+```bash
+# Real-time LangGraph logs
+tail -f logs/langgraph.log
+
+# Real-time Gateway API logs
+tail -f logs/gateway.log
+
+# Real-time Frontend logs
+tail -f logs/frontend.log
+
+# Real-time Nginx logs
+tail -f logs/nginx.log
+
+# All logs combined
+tail -f logs/*.log
+```
+
+**Note**: Log files are created when services start via `make dev`. If the directory is empty, services may have been started outside of `make dev` (e.g., directly with `langgraph dev`).
+
 Regression tests related to Docker/provisioner behavior:
 - `tests/test_docker_sandbox_mode_detection.py` (mode detection from `config.yaml`)
 - `tests/test_provisioner_kubeconfig.py` (kubeconfig file/directory handling)
